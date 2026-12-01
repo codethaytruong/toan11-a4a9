@@ -409,14 +409,18 @@
       </div>
     </div>
     <!-- Grade 11 Geometry Drawing Tools Strip -->
-    <div id="note-toolbar-geo" class="flex items-center gap-1 px-2.5 py-1 bg-slate-900/95 border-b border-slate-700/80 text-[11px] overflow-x-auto no-scrollbar">
+    <div id="note-toolbar-geo" class="flex flex-wrap items-center gap-1 px-2.5 py-1.5 bg-slate-900/95 border-b border-slate-700/80 text-[11px]">
       <button data-geotool="pen" class="note-geo-btn px-2 py-0.5 rounded bg-sky-600 text-white font-semibold shrink-0" title="Bút viết tay">✍️ Bút</button>
       <button data-geotool="move" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-200 shrink-0" title="Chạm hoặc khoanh chọn để gắp và di chuyển hình/chữ">✋ Gắp</button>
       <button data-geotool="laser" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-yellow-300 shrink-0" title="Bút đánh dấu / tô đậm nổi bật, tự biến mất sau 3 giây">🖍️ Tô 3s</button>
+      <button data-geotool="point" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 shrink-0" title="Chấm điểm kèm tên (tự tăng A, B, C... hoặc tự gõ tên ở ô bên cạnh)">• Điểm</button>
+      <input id="inp-point-label" type="text" value="A" maxlength="4" title="Tên điểm sắp chấm (tự gõ S, A, B, M, O...)" class="w-9 px-1 py-0.5 rounded bg-slate-800 text-amber-200 border border-slate-600 text-center font-mono font-bold text-[11px] outline-none shrink-0" />
       <button data-geotool="solid" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kẻ đoạn thẳng nét liền">━ Nét liền</button>
       <button data-geotool="dash" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kẻ đoạn thẳng nét đứt">╌ Nét đứt</button>
       <button data-geotool="pyr3" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình chóp tam giác S.ABC">△ Chóp △</button>
-      <button data-geotool="pyr4" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình chóp tứ giác S.ABCD">⛛ Chóp 4</button>
+      <button data-geotool="pyr4" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình chóp S.ABCD đáy hình bình hành">⛛ Chóp HBH</button>
+      <button data-geotool="pyrQuad" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình chóp S.ABCD đáy tứ giác lồi (các cạnh đối không song song)">⛛ Chóp tứ giác</button>
+      <button data-geotool="pyrTrap" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình chóp S.ABCD đáy hình thang">⛛ Chóp thang</button>
       <button data-geotool="prism3" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ lăng trụ tam giác">⬣ Lăng trụ</button>
       <button data-geotool="box" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ hình hộp">❐ Hình hộp</button>
       <button data-geotool="plane" class="note-geo-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 shrink-0" title="Kéo vẽ mặt phẳng (P)">▱ Mp (P)</button>
@@ -2842,6 +2846,12 @@
       } else if (sh.tool === 'pyr4') {
         const S=[x+w*0.42,y], A=[x+w*0.24,y+h*0.68], B=[x,y+h], C=[x+w*0.74,y+h], D=[x+w,y+h*0.68];
         [[S,A],[S,B],[S,C],[S,D],[A,B],[B,C],[C,D],[D,A]].forEach(([u,v]) => pushE(u,v));
+      } else if (sh.tool === 'pyrQuad') {
+        const S=[x+w*0.44,y], A=[x,y+h*0.74], B=[x+w*0.30,y+h], C=[x+w*0.80,y+h*0.92], D=[x+w,y+h*0.64];
+        [[S,A],[S,B],[S,C],[S,D],[A,B],[B,C],[C,D],[D,A]].forEach(([u,v]) => pushE(u,v));
+      } else if (sh.tool === 'pyrTrap') {
+        const S=[x+w*0.45,y], A=[x,y+h*0.68], D=[x+w,y+h*0.68], B=[x+w*0.20,y+h], C=[x+w*0.70,y+h];
+        [[S,A],[S,B],[S,C],[S,D],[A,B],[B,C],[C,D],[D,A]].forEach(([u,v]) => pushE(u,v));
       } else if (sh.tool === 'prism3') {
         const dx=w*0.08, dy=h*0.66;
         const Ap=[x+dx,y+h*0.12], Bp=[x+w*0.34+dx,y+h*0.32], Cp=[x+w,y+h*0.10];
@@ -2883,6 +2893,10 @@
     const candidates = [];
     rec.strokes.forEach(st => {
       if (st === noteState.currentStroke) return;
+      if (st.type === 'geoPoint') {
+        candidates.push({ x: st.x, y: st.y, kind: 'vertex', prio: 1 });
+        return;
+      }
       const segs = getGeoSegments(st);
       segs.forEach(sg => {
         allSegs.push(sg);
@@ -2956,6 +2970,26 @@
       seg(...S, ...A, true); seg(...A, ...B, true); seg(...A, ...D, true);
       seg(...S, ...B, false); seg(...S, ...C, false); seg(...S, ...D, false);
       seg(...B, ...C, false); seg(...C, ...D, false);
+    } else if (sh.tool === 'pyrQuad') {
+      // Chóp S.ABCD đáy tứ giác lồi (các cạnh đối không song song, AD khuất nét đứt)
+      const S = [x + w * 0.44, y];
+      const A = [x, y + h * 0.74];
+      const B = [x + w * 0.30, y + h];
+      const C = [x + w * 0.80, y + h * 0.92];
+      const D = [x + w, y + h * 0.64];
+      seg(...A, ...D, true);
+      seg(...S, ...A, false); seg(...S, ...B, false); seg(...S, ...C, false); seg(...S, ...D, false);
+      seg(...A, ...B, false); seg(...B, ...C, false); seg(...C, ...D, false);
+    } else if (sh.tool === 'pyrTrap') {
+      // Chóp S.ABCD đáy hình thang (đáy lớn AD phía sau nét đứt, đáy nhỏ BC phía trước nét liền)
+      const S = [x + w * 0.45, y];
+      const A = [x, y + h * 0.68];
+      const D = [x + w, y + h * 0.68];
+      const B = [x + w * 0.20, y + h];
+      const C = [x + w * 0.70, y + h];
+      seg(...A, ...D, true);
+      seg(...S, ...A, false); seg(...S, ...B, false); seg(...S, ...C, false); seg(...S, ...D, false);
+      seg(...A, ...B, false); seg(...B, ...C, false); seg(...C, ...D, false);
     } else if (sh.tool === 'prism3') {
       // Lăng trụ tam giác ABC.A'B'C' (AC nét đứt)
       const dx = w * 0.08, dy = h * 0.66;
@@ -2987,6 +3021,9 @@
 
   function getStrokeBBox(st) {
     if (st.type === 'eraseRect') return null;
+    if (st.type === 'geoPoint') {
+      return { minX: st.x - 10, maxX: st.x + 28, minY: st.y - 24, maxY: st.y + 10 };
+    }
     if (st.type === 'geoShape') {
       return {
         minX: Math.min(st.x0, st.x1) - 8, maxX: Math.max(st.x0, st.x1) + 8,
@@ -3012,7 +3049,8 @@
     return null;
   }
   function shiftStrokeItem(st, dx, dy) {
-    if (st.type === 'geoShape') { st.x0 += dx; st.y0 += dy; st.x1 += dx; st.y1 += dy; }
+    if (st.type === 'geoPoint') { st.x += dx; st.y += dy; }
+    else if (st.type === 'geoShape') { st.x0 += dx; st.y0 += dy; st.x1 += dx; st.y1 += dy; }
     else if (st.type === 'handText') { st.x += dx; st.y += dy; }
     else if (st.pts) { st.pts.forEach(p => { p.x += dx; p.y += dy; }); }
   }
@@ -3036,6 +3074,27 @@
         noteCtx.save();
         noteCtx.globalCompositeOperation = 'destination-out';
         noteCtx.fillRect(st.x, st.y, st.w, st.h);
+        noteCtx.restore();
+        return;
+      }
+      if (st.type === 'geoPoint') {
+        noteCtx.save();
+        noteCtx.globalCompositeOperation = 'source-over';
+        const col = st.color || '#1d4ed8';
+        // Crisp filled dot with subtle contrast ring
+        noteCtx.fillStyle = col;
+        noteCtx.beginPath();
+        noteCtx.arc(st.x, st.y, 4.3, 0, Math.PI * 2);
+        noteCtx.fill();
+        noteCtx.strokeStyle = noteState.paperMode === 'chalk' ? '#0f2f22' : '#fefdf7';
+        noteCtx.lineWidth = 1.4;
+        noteCtx.stroke();
+        if (st.label) {
+          noteCtx.font = "italic 700 19px 'Mali', 'Inter', serif";
+          noteCtx.fillStyle = col;
+          noteCtx.textBaseline = 'bottom';
+          noteCtx.fillText(st.label, st.x + 7, st.y - 4);
+        }
         noteCtx.restore();
         return;
       }
@@ -3289,6 +3348,10 @@
   document.querySelectorAll('.note-geo-btn').forEach(btn => {
     btn.addEventListener('click', () => selectGeoTool(btn.getAttribute('data-geotool')));
   });
+  const inpPointLabel = document.getElementById('inp-point-label');
+  if (inpPointLabel) {
+    inpPointLabel.addEventListener('focus', () => { selectGeoTool('point'); inpPointLabel.select(); });
+  }
 
   // Ink color buttons
   document.querySelectorAll('.note-ink-btn').forEach(btn => {
@@ -3597,6 +3660,24 @@
         noteState.moveSelBox = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
         redrawNoteCanvas();
       }
+      return;
+    }
+    if (!noteState.eraser && noteState.geoTool === 'point') {
+      const sn = findSnapPoint(p, 15);
+      const px = sn ? sn.x : p.x, py = sn ? sn.y : p.y;
+      const inp = document.getElementById('inp-point-label');
+      const lbl = (inp && inp.value.trim()) ? inp.value.trim() : 'A';
+      ensureNoteRecord(getNoteKey()).strokes.push({
+        type: 'geoPoint', x: px, y: py, label: lbl, color: noteState.ink
+      });
+      // Auto-advance single uppercase letter A -> B -> C -> ... -> Z
+      if (inp && /^[A-Y]$/.test(lbl)) {
+        inp.value = String.fromCharCode(lbl.charCodeAt(0) + 1);
+      } else if (inp && lbl === 'Z') {
+        inp.value = 'A';
+      }
+      noteState.drawing = false;
+      redrawNoteCanvas();
       return;
     }
     if (!noteState.eraser && noteState.geoTool && noteState.geoTool !== 'pen') {
